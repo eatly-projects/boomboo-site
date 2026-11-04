@@ -1,0 +1,14 @@
+# dependensi & hasil build
+node_modules
+dist
+
+# rahasia / env
+.env*
+
+# bahan mentah brand (hasil ekstrak zip, tidak ikut repo)
+_bahan/
+
+# lain-lain
+*.log
+.DS_Store
+.vercel

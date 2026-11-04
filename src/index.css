@@ -1,0 +1,243 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "lenis/dist/lenis.css";
+
+/* ------------------------------------------------------------------ */
+/* Font brand (file di public/fonts, dibuat oleh scripts/prepare_assets.py) */
+/* ------------------------------------------------------------------ */
+@font-face {
+  font-family: "Anak Cakep";
+  src: url("/fonts/anak-cakep.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nimbus Sans";
+  src: url("/fonts/nimbus-sans-regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nimbus Sans";
+  src: url("/fonts/nimbus-sans-bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Comicy";
+  src: url("/fonts/comicy.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bear Days";
+  src: url("/fonts/bear-days.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-semibold.woff") format("woff");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------ */
+/* Palet resmi (layar). Tanpa hitam pekat: teks gelap = Cokelat Tua.   */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-boom: #e43222;
+  --color-cokelat: #3d1f12;
+  --color-kertas: #f8f4ea;
+  --color-seed: #f3db9f;
+  --color-leaf: #537236;
+  --color-abu: #d1d1d0;
+  --color-putih: #ffffff;
+
+  --color-cumi: #2e3b8f;
+  --color-cumi-dalam: #1d1e45;
+  --color-kerupuk: #f4b53f;
+  --color-jeruk: #6e9b3a;
+  --color-cumi-krem: #f7ebd5;
+
+  --color-abon-krem: #f9f6d8;
+  --color-abon: #cd6f3b;
+  --color-kecap: #885645;
+  --color-sketsa: #f2dcb4;
+
+  /* Chili Oil: belum punya palet resmi, diambil dari warna label (sementara) */
+  --color-chili: #eb60a3;
+  --color-chili-tua: #a42b3e;
+  --color-chili-krem: #f9dabf;
+
+  --ease-boing: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Bayangan bawaan Tailwind memakai hitam; diganti Cokelat Tua (tanpa hitam pekat) */
+  --shadow-sm: 0 1px 3px 0 rgb(61 31 18 / 0.12), 0 1px 2px -1px rgb(61 31 18 / 0.12);
+  --shadow-md: 0 4px 6px -1px rgb(61 31 18 / 0.14), 0 2px 4px -2px rgb(61 31 18 / 0.12);
+  --shadow-lg: 0 10px 15px -3px rgb(61 31 18 / 0.16), 0 4px 6px -4px rgb(61 31 18 / 0.12);
+  --shadow-xl: 0 20px 25px -5px rgb(61 31 18 / 0.18), 0 8px 10px -6px rgb(61 31 18 / 0.12);
+}
+
+/* Token shadcn, dipetakan ke palet brand */
+:root {
+  /* Font inti. Seri Abon menimpa variabel ini di dalam .series-abon */
+  --font-heading: "Anak Cakep", "Nimbus Sans", system-ui, sans-serif;
+  --font-sub: "Nimbus Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Nimbus Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --radius: 1rem;
+  --background: #f8f4ea;
+  --foreground: #3d1f12;
+  --card: #ffffff;
+  --card-foreground: #3d1f12;
+  --popover: #ffffff;
+  --popover-foreground: #3d1f12;
+  --primary: #e43222;
+  --primary-foreground: #ffffff;
+  --secondary: #f3db9f;
+  --secondary-foreground: #3d1f12;
+  --muted: color-mix(in srgb, #3d1f12 6%, #f8f4ea);
+  --muted-foreground: color-mix(in srgb, #3d1f12 78%, transparent);
+  --accent: #f3db9f;
+  --accent-foreground: #3d1f12;
+  --destructive: #c83c32;
+  --border: color-mix(in srgb, #3d1f12 16%, transparent);
+  --input: color-mix(in srgb, #3d1f12 22%, transparent);
+  --ring: #e43222;
+  --focus: #e43222;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  img,
+  svg {
+    max-width: 100%;
+  }
+  ::selection {
+    background: #f3db9f;
+    color: #3d1f12;
+  }
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+  /* Fokus terlihat jelas. Warna ikut --focus per section */
+  :where(a, button, input, select, textarea, [role="slider"], [role="tab"], [tabindex]):focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+/* Judul inti: Anak Cakep hanya punya huruf kapital */
+@utility font-heading {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+@utility font-sub {
+  font-family: var(--font-sub);
+}
+@utility font-body {
+  font-family: var(--font-body);
+}
+
+/* Seri Abon: font sendiri, tidak dicampur dengan font inti */
+.series-abon {
+  --font-heading: "Comicy", "Inter", system-ui, sans-serif;
+  --font-sub: "Bear Days", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  font-family: var(--font-body);
+  font-synthesis: none;
+}
+
+/* Section berlatar gelap/merah: cincin fokus ganti warna terang */
+.focus-light {
+  --focus: #f8f4ea;
+}
+
+/* Gerak naik-turun lembut untuk produk di layar sentuh (hanya transform) */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+.animate-bob {
+  animation: bob 4.2s ease-in-out infinite;
+}
+
+/* Tanpa highlight biru saat ketuk di HP */
+.tap-clean {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hormati pengaturan "kurangi gerak" */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
