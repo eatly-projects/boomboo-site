@@ -1,5 +1,5 @@
-// DIBUAT OTOMATIS oleh scripts/prepare_assets.py. Jangan diedit manual.
-// width/height = ukuran terbesar (untuk rasio), srcSet = semua ukuran WebP.
+// DIBUAT OTOMATIS oleh scripts/prepare_assets.py (npm run aset) dari C:\projects\boomboo-aset\.
+// Jangan diedit manual. width/height = ukuran terbesar (untuk rasio), srcSet = semua ukuran WebP.
 export const images = {
   "produk-cumi-level-2": {
     "width": 880,
@@ -184,10 +184,10 @@ export const images = {
     "alpha": true
   },
   "cutout-abon-pouch": {
-    "width": 991,
-    "height": 1600,
+    "width": 619,
+    "height": 1000,
     "src": "/images/cutout-abon-pouch-800.webp",
-    "srcSet": "/images/cutout-abon-pouch-800.webp 495w, /images/cutout-abon-pouch-1600.webp 991w",
+    "srcSet": "/images/cutout-abon-pouch-800.webp 495w, /images/cutout-abon-pouch-1000.webp 619w",
     "alpha": true
   },
   "buka-cumi-level-2-tutup": {
