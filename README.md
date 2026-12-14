@@ -19,7 +19,7 @@ Perintah lain:
 | --- | --- |
 | `npm run build` | Membuat versi siap online di folder `dist/` |
 | `npm run preview` | Melihat hasil build di **http://localhost:5192** |
-| `npm run assets` | Menyiapkan ulang foto, logo, dan font dari folder brand (lihat di bawah) |
+| `npm run aset` | Membuat ulang foto, logo, dan font web dari `C:\projects\boomboo-aset\` (lihat di bawah) |
 
 ## Mengubah isi (teks, produk, kontak)
 
@@ -39,16 +39,20 @@ Aturan menulis teks (dari brand book):
 
 ## Mengganti atau menambah foto
 
-1. Buka `scripts/prepare_assets.py`, tambahkan baris di daftar `FOTO`, misalnya
-   `("nama-baru", "B:produk boomboo/Merah/nama-file.png")`
-   (`A:` = folder aset-boomboo hasil ekstrak zip, `B:` = folder brand `_bahan/`, berisi bahan mentah BoomBoo dan tidak ikut git).
-2. Jalankan `npm run assets`. Script membuat WebP ukuran ~800 px dan ~1600 px (tidak pernah diperbesar, EXIF dibuang)
-   ke `public/images/`, lalu menulis ulang `src/content/images.js`.
-3. Pakai di `src/content/site.js` dengan nama yang sama, misalnya `image: 'nama-baru'`.
+Semua aset asli BOOMBOO ada di **`C:\projects\boomboo-aset\`** (keputusan Lutfi 14 Des 2026).
+`public/images`, `public/brand`, dan `public/fonts` hanya turunan web: jangan diedit atau ditambah langsung.
 
-Kalau zip belum diekstrak, script mengekstrak `aset-boomboo.zip` ke folder `_bahan/` (tidak ikut git).
-Folder brand hanya dibaca, tidak pernah diubah. File HEIC dilewati.
-Butuh Python dengan Pillow dan fontTools (PyMuPDF opsional, untuk merender Si Cumi ke PNG).
+1. Simpan foto aslinya dulu di `C:\projects\boomboo-aset\foto-produk\<produk>\` (ikuti aturan nama di README sana, foto asli saja, bukan AI).
+2. Buka `scripts/prepare_assets.py`, tambahkan baris di daftar `FOTO`, misalnya
+   `("nama-baru", "S:foto-produk/sambal-cumi-jar-lv2/nama-file.jpg")`
+   (`K:` = kit brand resmi `boomboo-aset/brand/kit-resmi/`, `S:` = akar `boomboo-aset/`).
+3. Jalankan `npm run aset`. Script membuat WebP ukuran ~800 px dan ~1600 px (tidak pernah diperbesar, EXIF dibuang)
+   ke `public/images/`, lalu menulis ulang `src/content/images.js`. `npm run aset:cek` hanya mengecek sumbernya ada.
+4. Pakai di `src/content/site.js` dengan nama yang sama, misalnya `image: 'nama-baru'`.
+
+boomboo-aset hanya dibaca, tidak pernah diubah oleh script. Folder lain bisa dipakai dengan `--aset "<folder>"`
+atau variabel `BOOMBOO_ASET`. Gambar di daftar `TANPA_ASLI` (buatan AI / ragu) tidak dibuat ulang; WebP lamanya dibiarkan sampai diganti foto asli.
+Butuh Python dengan Pillow, numpy, dan fontTools (PyMuPDF opsional, untuk merender Si Cumi ke PNG).
 
 ## Struktur folder
 
